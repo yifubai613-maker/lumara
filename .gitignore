@@ -1,0 +1,28 @@
+﻿# 依赖目录
+node_modules
+
+# Next.js 构建产物
+.next
+out
+
+# 环境变量
+.env.local
+.env
+
+# 日志
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# 本地临时文件
+tmp-*
+*.tsbuildinfo
+
+# Vercel 本地配置
+.vercel
+
+# 系统文件
+.DS_Store
+Thumbs.db
