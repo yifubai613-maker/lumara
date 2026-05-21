@@ -11,6 +11,10 @@ export type IntentType = "none" | "abyss" | "interrupt" | "spotlight" | "end" | 
 
 export type ConversationStage = "landing" | "externalizing" | "reframing" | "rebuilding" | "closing";
 
+export type EmotionPhase = "storm" | "stabilizing" | "recovering" | "dawn";
+
+export type CrisisLevel = "none" | "soft" | "hard";
+
 export type ConversationInsight = {
   intent: IntentType;
   stage: ConversationStage;

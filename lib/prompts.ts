@@ -1,10 +1,5 @@
 import type { ConversationInsight, EmotionId } from "@/lib/types";
 
-/*
-  Prompt 集合说明：
-  1. 这里放产品人格、意图识别、优点总结的提示词。
-  2. 后续想改“语气风格”，优先改这里，不改 API 代码。
-*/
 export const EMOTION_LABEL_MAP: Record<EmotionId, string> = {
   suffocate: "胸口像压着巨石",
   numb: "麻木，什么都感觉不到",
@@ -49,7 +44,7 @@ export const INTENT_DETECTION_PROMPT = `
 {"intent":"none|abyss|interrupt|spotlight|end|crisis","confidence":0~1}
 
 分类规则：
-- crisis：自伤自杀倾向，或表达不想存在、结束生命。
+- crisis：明确自伤自杀倾向，或表达正在考虑结束生命。
 - interrupt：强烈想主动联系对方、马上发消息、打电话、冲过去。
 - abyss：想发疯、想骂、想摔东西、强烈冲动宣泄。
 - spotlight：自我否定、自责、觉得自己不值得或太软弱。
@@ -57,6 +52,19 @@ export const INTENT_DETECTION_PROMPT = `
 - none：其他。
 
 只输出 JSON，不要任何解释。
+`.trim();
+
+export const EMOTION_PHASE_PROMPT = `
+分析以下对话，判断用户当前情绪阶段。
+只输出 JSON：{"phase":"storm|stabilizing|recovering|dawn","confidence":0-1}
+
+判断标准：
+- storm：仍在痛苦、崩溃、愤怒、强冲动中，没有松动迹象。
+- stabilizing：开始表达理解、思考、轻微松动，但仍有明显负面情绪。
+- recovering：明显好转，开始自我肯定、接受现实、降低自责。
+- dawn：接近平静，有离开意愿、表达感谢、准备休息或结束。
+
+只输出 JSON，不要其他文字。
 `.trim();
 
 export const SPOTLIGHT_SUMMARY_PROMPT = `
