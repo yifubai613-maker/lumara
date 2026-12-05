@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lumara 自动播放演示</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #05050a; font-family: system-ui, sans-serif; }
+    .phone { width: min(390px, 100vw); aspect-ratio: 390 / 844; position: relative; overflow: hidden; box-shadow: 0 20px 80px rgba(0,0,0,.45); }
+    img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .55s ease; }
+    img.active { opacity: 1; }
+    .bar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 8px; }
+    button { border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); color: rgba(255,255,255,.8); border-radius: 999px; padding: 8px 13px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <img class="active" src="frames/01_home.svg" alt="01_首页_深夜入口">
+    <img class="" src="frames/02_wheel.svg" alt="02_情绪轮盘">
+    <img class="" src="frames/03_chat_input.svg" alt="03_对话_第一句">
+    <img class="" src="frames/04_chat_invite.svg" alt="04_对话_AI承接">
+    <img class="" src="frames/05_spotlight_1.svg" alt="05_探照灯_第一张">
+    <img class="" src="frames/06_spotlight_2.svg" alt="06_探照灯_第二张">
+    <img class="" src="frames/07_spotlight_3.svg" alt="07_探照灯_第三张">
+    <img class="" src="frames/08_ritual_input.svg" alt="08_结束仪式_输入">
+    <img class="" src="frames/09_ritual_done.svg" alt="09_结束仪式_完成">
+  </div>
+  <div class="bar"><button id="prev">上一页</button><button id="play">暂停</button><button id="next">下一页</button></div>
+  <script>
+    const slides = [...document.querySelectorAll("img")];
+    const delays = [1500, 1600, 1800, 2600, 900, 900, 1700, 1700, 2600];
+    let index = 0, playing = true, timer;
+    function show(next) {
+      slides[index].classList.remove("active");
+      index = (next + slides.length) % slides.length;
+      slides[index].classList.add("active");
+      schedule();
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (playing) timer = setTimeout(() => show(index + 1), delays[index]);
+    }
+    document.getElementById("prev").onclick = () => show(index - 1);
+    document.getElementById("next").onclick = () => show(index + 1);
+    document.getElementById("play").onclick = (event) => {
+      playing = !playing;
+      event.currentTarget.textContent = playing ? "暂停" : "播放";
+      schedule();
+    };
+    schedule();
+  </script>
+</body>
+</html>

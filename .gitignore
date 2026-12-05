@@ -20,9 +20,15 @@ pnpm-debug.log*
 tmp-*
 *.tsbuildinfo
 
+# 真实对话留存与待复核样本（本地评测用，不入库）
+data/
+
 # Vercel 本地配置
 .vercel
 
 # 系统文件
 .DS_Store
 Thumbs.db
+
+# 本地规则评测构建产物（由 tools/build_local_eval.ps1 生成）
+tools/_eval_tmp/

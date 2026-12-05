@@ -69,7 +69,7 @@ export async function POST(req: Request) {
     const completion = await createDeepSeekChatStream({
       model: getChatModel(),
       temperature: 0.7,
-      maxTokens: 500,
+      maxTokens: 1200,
       thinking: "enabled",
       messages: [
         { role: "system", content: CORE_SYSTEM_PROMPT(emotion, insight) },

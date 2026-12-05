@@ -41,6 +41,16 @@ npm run dev
 
 打开 `http://localhost:3000` 查看页面。
 
+## 真实对话留存（评测采集）
+
+从对话页离开时，前端会把整段会话上报到 `/api/log-session`，服务端追加写入 `data/conversations/YYYYMMDD.jsonl`。该目录已在 `.gitignore` 中，**真实对话不会进入代码库**。
+
+- 用途：积累真实对话并转换为语义评测样本
+- 转换：`python tools/convert_conversations_to_samples.py` 生成待复核样本（`data/pending/pending-samples.json`）
+- 系统判断：`python tools/eval_semantic_samples.py --file data/pending/pending-samples.json`（judge 模式，把本地规则 + 模型判断写回样本，供人工标注参考）
+- 人工补上 gold 标注后，可并入 `outputs/eval/samples.json` 参与正式评测
+- 隐私：上线前需在产品中增加用户知情同意；敏感对话请勿提交 git
+
 ## 环境变量
 
 复制 `.env.example` 为 `.env.local`，并填入真实密钥。本地密钥文件不会上传到 GitHub。

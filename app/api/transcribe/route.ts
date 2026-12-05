@@ -1,11 +1,15 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
+
+// 语音转写临时目录：默认放在项目 data/tmp（D 盘，已 gitignore），
+// 避免占用系统盘 Temp。可用环境变量 LUMARA_ASR_TMP_DIR 覆盖。
+const ASR_TMP_DIR =
+  process.env.LUMARA_ASR_TMP_DIR || path.join(process.cwd(), "data", "tmp");
 
 function getFfmpegPath() {
   return process.env.FFMPEG_PATH || "ffmpeg";
@@ -42,7 +46,7 @@ function runFfmpeg(inputPath: string, outputPath: string) {
 }
 
 async function convertToAliyunWav(file: File) {
-  const workDir = path.join(tmpdir(), `lumara-asr-${randomUUID()}`);
+  const workDir = path.join(ASR_TMP_DIR, `lumara-asr-${randomUUID()}`);
   const inputPath = path.join(workDir, "input.webm");
   const outputPath = path.join(workDir, "output.wav");
 

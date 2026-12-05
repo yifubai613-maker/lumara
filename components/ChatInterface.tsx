@@ -241,6 +241,45 @@ export function ChatInterface() {
   const setSpotlightPoints = useAppStore((s) => s.setSpotlightPoints);
   const setRitualMemento = useAppStore((s) => s.setRitualMemento);
 
+  // ---- 真实对话留存（本地评测用）：页面离开时上报整段会话 ----
+  const sessionLogRef = useRef({ sent: false });
+  const latestMessagesRef = useRef(messages);
+  const latestEmotionLabelRef = useRef(emotionLabel);
+
+  useEffect(() => {
+    latestMessagesRef.current = messages;
+  }, [messages]);
+
+  useEffect(() => {
+    latestEmotionLabelRef.current = emotionLabel;
+  }, [emotionLabel]);
+
+  useEffect(() => {
+    return () => {
+      const msgs = latestMessagesRef.current;
+      if (msgs.length === 0 || sessionLogRef.current.sent) return;
+      sessionLogRef.current.sent = true;
+      const payload = JSON.stringify({
+        sessionId: `web-${Date.now()}`,
+        emotion: latestEmotionLabelRef.current,
+        messages: msgs.map((m) => ({ role: m.role, content: m.content })),
+      });
+      if (typeof navigator !== "undefined" && "sendBeacon" in navigator) {
+        navigator.sendBeacon(
+          "/api/log-session",
+          new Blob([payload], { type: "application/json" }),
+        );
+      } else {
+        void fetch("/api/log-session", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: payload,
+          keepalive: true,
+        }).catch(() => {});
+      }
+    };
+  }, []);
+
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [interruptAction, setInterruptAction] = useState<string | null>(null);
