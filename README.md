@@ -20,7 +20,7 @@ Lumara 是一个面向深夜情绪困境用户的 AI 情绪疗愈助手。它不
 - 不做心理疾病诊断。
 - 不替代心理咨询师、医生或紧急救援。
 - 不承诺解决关系、复合或现实决策。
-- 不保存长期用户档案，当前版本没有持久化数据库。
+- 不建立长期用户档案；当前版本没有持久化数据库，但会把会话原文留存在本机用于评测（见“真实对话留存”）。
 - 不把用户推向复杂任务，单轮只推进一个很小的稳定动作。
 
 ## 当前技术状态
@@ -81,3 +81,22 @@ npm run build
 ```
 
 上线前需要在 Vercel 项目的 Environment Variables 中配置上面的环境变量。页面可以直接展示；聊天和语音能力是否可用，取决于环境变量和第三方服务配置是否完整。
+
+> 注意：`/api/log-session` 依赖本地磁盘、`/api/transcribe` 依赖 ffmpeg，两者在 Serverless 环境都不保证可用。上线前需要改为对象存储/数据库并确认运行时包含 ffmpeg。
+
+## 文档与版本管理
+
+- [全量审计与缺陷清单](docs/AUDIT-2026-12-05.md)
+- [记忆机制设计 v1](docs/MEMORY_DESIGN.md)
+- [记忆型 Agent 规划](MEMORY_AGENT_PLAN.md)
+- [架构说明](ARCHITECTURE.md)
+
+版本约定：
+
+- 语义化版本 `MAJOR.MINOR.PATCH`，`package.json` 与 git tag 保持同步。
+- 每个可演示状态打一个 `vX.Y.Z` tag；功能开发走独立分支，合并前跑 `npm run build`。
+- 每次 tag 在 `CHANGELOG.md` 补一条记录，写清改了什么、影响模块和回滚方式。
+- 记忆相关变更额外记录 `memory_schema_version` 与 `prompt_version`，便于回放与 A/B。
+
+当前版本：`v0.2.1`（审计与记忆设计）；上一个可运行快照：`v0.2.0`。
+
