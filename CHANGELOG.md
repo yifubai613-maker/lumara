@@ -4,6 +4,20 @@
 
 ---
 
+## [2026-12-06] v0.2.3 — 版号与 tag 对齐
+### 修改文件
+- `package.json` / `package-lock.json` / `README.md` - 版本号对齐 `0.2.3`
+- `CHANGELOG.md` - 本条记录
+
+### 变更摘要
+- 保持 `package.json`、README 中的“当前版本”和 git tag 三者一致
+- 修正 v0.2.2 只包含 tsconfig 修复、但版号未跟上的问题
+
+### 如何回滚
+- 版号改回 `0.2.0`；不影响运行时
+
+---
+
 ## [2026-12-06] v0.2.2 — 类型检查基线修复
 ### 修改文件
 - `tsconfig.json` - 排除 `tools/_eval_tmp`（评测构建产物，含 `.ts` 后缀导入）
